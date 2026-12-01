@@ -26,10 +26,10 @@ class ContactCreate(BaseModel):
 
     @field_validator("email")
     @classmethod
-    def email_must_contain_at(cls, v):
+    def email_must_contain_at(cls, v: str):
         if "@" not in v:
             raise ValueError("email must contain @")
-        return v
+        return v.lower()
         
 class ContactUpdate(BaseModel):
     """Schema for partially updating a contact (all fields optional)."""
@@ -41,10 +41,10 @@ class ContactUpdate(BaseModel):
 
     @field_validator("email")
     @classmethod
-    def email_must_contain_at(cls, v):
+    def email_must_contain_at(cls, v: Optional[str]):
         if v is not None and "@" not in v:
             raise ValueError("email must contain @")
-        return v
+        return v.lower() if v else v
 
 class ContactResponse(ContactCreate):
     """Schema for returning contact data in API responses."""
