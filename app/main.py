@@ -1,14 +1,16 @@
-# exercises/validated-contacts/app/main.py
-# L3 — Validated Contact Book
+# exercises/library-search/app/main.py
+# L4 — Library Search API
 #
-# Run with: uvicorn app.main:app --reload  (from validated-contacts/ folder)
+# Run with: uvicorn app.main:app --reload  (from library-search/ folder)
 
 from fastapi import FastAPI
-from app.routers import contacts
+from app.routers.books import router as books_router
 
-app = FastAPI(title="Contact Book API")
+app = FastAPI(title="Library Search API", version="1.0.0")
 
-app.include_router(contacts.router, prefix="/contacts", tags=["contacts"])
+app = FastAPI(title="Library Search API")
+
+app.include_router(books_router, prefix="/books", tags=["books"])
 
 if __name__ == "__main__":
     import uvicorn
